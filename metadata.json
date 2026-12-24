@@ -1,0 +1,6 @@
+{
+  "name": "Koma Arcade — Kho Game Manga",
+  "description": "Kho game phong cách truyện tranh anime với tựa game đầu tiên là Sudoku đầy đủ tính năng, thống kê, thành tích, thử thách hằng ngày và phím tắt cho máy tính lẫn điện thoại.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fbf7ee;
+  --paper-warm: #f3ecdc;
+  --paper-card: #fffdf7;
+  --ink: #14141f;
+  --ink-muted: #4b4f63;
+  --indigo: #2b3a67;
+  --indigo-soft: #e6ebf7;
+  --crimson: #e63946;
+  --crimson-soft: #fde8ea;
+  --amber: #f4b400;
+  --amber-soft: #fff4cc;
+  --jade: #1f9d6e;
+  --jade-soft: #e3f6ee;
+  --grid-line: #c7bfa8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  }
+
+  .font-num {
+    font-family: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex="0"]:focus-visible {
+    outline: 3px solid var(--crimson);
+    outline-offset: 2px;
+  }
+}
+
+/* Manga halftone paper background */
+.manga-paper-bg {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(20, 20, 31, 0.085) 1.05px, transparent 1.05px);
+  background-size: 16px 16px;
+}
+
+.manga-halftone-accent {
+  background-image: radial-gradient(rgba(20, 20, 31, 0.16) 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+.manga-halftone-crimson {
+  background-image: radial-gradient(rgba(230, 57, 70, 0.22) 1.3px, transparent 1.3px);
+  background-size: 9px 9px;
+}
+
+@layer components {
+  /* Signature comic inked panels & hard shadows */
+  .comic-panel {
+    background-color: var(--paper-card);
+    border: 2.5px solid var(--ink);
+    box-shadow: 4px 4px 0px var(--ink);
+  }
+
+  .comic-panel-sm {
+    background-color: var(--paper-card);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0px var(--ink);
+  }
+
+  .comic-panel-lg {
+    background-color: var(--paper-card);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+  }
+
+  .comic-btn {
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0px var(--ink);
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 120ms ease;
+    cursor: pointer;
+  }
+
+  .comic-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--ink);
+  }
+
+  .comic-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--ink);
+  }
+
+  .comic-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+/* Radial manga speedlines behind celebration banners */
+.manga-speedlines {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(244, 180, 0, 0.22) 0deg 5deg,
+    transparent 5deg 14deg
+  );
+}
+
+/* Compositor-only micro-animations */
+@keyframes manga-pop {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.35;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes manga-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes manga-flash {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toast-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.anim-pop {
+  animation: manga-pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-shake {
+  animation: manga-shake 220ms ease-in-out;
+}
+
+.anim-flash {
+  animation: manga-flash 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-toast {
+  animation: toast-enter 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-modal {
+  animation: modal-enter 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Error cell subtle diagonal ink hatch (non-hue-only cue) */
+.conflict-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(230, 57, 70, 0.14),
+    rgba(230, 57, 70, 0.14) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop,
+  .anim-shake,
+  .anim-flash,
+  .anim-toast,
+  .anim-modal {
+    animation: none !important;
+  }
+  .comic-btn {
+    transition: none !important;
+  }
+}
